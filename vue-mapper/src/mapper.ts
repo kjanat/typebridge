@@ -8,6 +8,7 @@ import type {
 	MapperTransformParams,
 	MapperVerifyParams,
 } from '@kjanat/tsc-protocol';
+import type { TypeScriptServiceScript } from '@volar/typescript';
 import type { CodeMapping, LanguagePlugin, VueVirtualCode } from '@vue/language-core';
 import {
 	createParsedCommandLine,
@@ -19,7 +20,12 @@ import {
 import { Effect } from 'effect';
 import type { Handler } from '#rpc';
 
-type VuePlugin = LanguagePlugin<string, VueVirtualCode>;
+// Vue and the TypeScript integration can resolve different copies of Volar's core.
+type VuePlugin = LanguagePlugin<string, VueVirtualCode> & {
+	typescript?: {
+		getServiceScript(root: VueVirtualCode): TypeScriptServiceScript | undefined;
+	};
+};
 
 interface Generated {
 	readonly text: string;
