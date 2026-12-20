@@ -15,7 +15,7 @@
 	"scripts": {
 		"build": "tsdown",
 		"build:go": "run -sq @kjanat/tsc-bridge:build @kjanat/tsc-wasm:build @kjanat/tsc-compat:build",
-		"fmt": "dprint fmt",
+		"fmt": "bunx @kjanat/fmt",
 		"lint": "biome lint",
 		"prepare": "run -s build:go build",
 		"publish:preview": "bunx --bun pkg-pr-new@0.0.92 publish --packageManager=bun --template './examples/tsc-compat' './artifacts/*.tgz'",
@@ -32,7 +32,6 @@
 		"@types/bun": "catalog:ts",
 		"@types/node": "catalog:ts",
 		"biome": "catalog:",
-		"dprint": "catalog:",
 		"effect": "catalog:",
 		"rolldown-plugin-wasm": "catalog:build",
 		"runner-run": "catalog:",
@@ -44,7 +43,6 @@
 	"catalog": {
 		"@kjanat/dreamcli": "npm:@kjanat/dreamcli@^5.0.0",
 		"biome": "npm:@biomejs/biome@^2.5.14",
-		"dprint": "^0.64.0",
 		"runner-run": "^0.28.0",
 		"vue": "^3.5.43",
 		"effect": "4.0.6"
