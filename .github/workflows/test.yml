@@ -21,7 +21,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { ref: "${{ inputs.ref || github.sha }}", persist-credentials: false }
-      - uses: kjanat/dprint-check@29c42153a7346f4d7315883ff7722cfe22cd510c # v3
+      - uses: kjanat/kprint@b56b5ca45bd411d5df73f8bb9283c21e73f50a25 # action/v1/check
+        with:
+          version: "0.70.0"
+          args: '["--config", ".dprint.json"]'
   build:
     if: inputs.build-run-id == 0
     uses: $/.github/workflows/build.yml
