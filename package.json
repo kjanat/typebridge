@@ -40,7 +40,7 @@
 		"typescript": "catalog:ts7",
 		"vue": "catalog:"
 	},
-	"packageManager": "bun@1.4.4",
+	"packageManager": "bun@1.4.5",
 	"catalog": {
 		"@kjanat/dreamcli": "npm:@kjanat/dreamcli@^5.0.0",
 		"biome": "npm:@biomejs/biome@^2.5.14",
