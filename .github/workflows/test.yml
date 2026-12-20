@@ -21,10 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { ref: "${{ inputs.ref || github.sha }}", persist-credentials: false }
-      - uses: kjanat/kprint@b56b5ca45bd411d5df73f8bb9283c21e73f50a25 # action/v1/check
-        with:
-          version: "0.70.0"
-          args: '["--config", ".dprint.json"]'
+      - uses: kjanat/kprint@action/check
+
   build:
     if: inputs.build-run-id == 0
     uses: $/.github/workflows/build.yml
@@ -40,7 +38,8 @@ jobs:
         env:
           BUILD_RESULTS: ${{ toJSON(needs) }}
           BUILD_RUN_ID: ${{ inputs.build-run-id || 0 }}
-        run: jq -e --argjson external "${BUILD_RUN_ID}" '$external > 0 or all(.[]; .result == "success")' <<< "${BUILD_RESULTS}"
+          QUERY: '$external > 0 or all(.[]; .result == "success")'
+        run: jq -e --argjson external "${BUILD_RUN_ID}" "${QUERY}" <<<"${BUILD_RESULTS}"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { ref: "${{ inputs.ref || github.sha }}", persist-credentials: false }
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -103,5 +102,5 @@ jobs:
         working-directory: artifacts
         run: sha256sum -c ./*.sha256
       - name: Test an isolated installation
-        env: { RUNTIME: "${{ matrix.runtime }}" }
-        run: bun .github/release/verify.ts "${RUNTIME}"
+        run: bun .github/release/verify.ts '${{ matrix.runtime }}'
+        # literally cannot be anything different from node or bun
