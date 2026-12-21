@@ -2,7 +2,7 @@ module github.com/microsoft/TypeScript/tsc/bridge
 
 go 1.27
 
-toolchain go1.27.3
+toolchain go1.27.5
 
 require github.com/microsoft/TypeScript/tsc/protocol v0.0.0
 
