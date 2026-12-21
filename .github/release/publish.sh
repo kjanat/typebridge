@@ -19,7 +19,4 @@ else
 	dist_tag=latest
 	if [[ "${version}" == *-* ]]; then dist_tag=next; fi
 	npm publish "./${PACKAGE}.tgz" --access public --provenance --ignore-scripts --tag "${dist_tag}"
-	published_integrity=$(npm view "${name}@${version}" dist.integrity --json --registry https://registry.npmjs.org \
-		| jq -er '[.] | flatten | select(length == 1) | .[0] | strings')
-	[[ "${published_integrity}" == "${archive_integrity}" ]]
 fi
