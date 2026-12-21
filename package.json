@@ -59,7 +59,7 @@
 			"@vue/language-core": "^3.3.11"
 		},
 		"ts7": {
-			"typescript": "npm:typescript@7.1.0-dev.20261024.1"
+			"typescript": "npm:typescript@7.1.2"
 		}
 	}
 }
