@@ -189,7 +189,7 @@ func parseConfig(configPath string, req Request, host tsoptions.ParseConfigHost)
 	return tsoptions.ParseJsonSourceFileConfigFileContent(source, host, dir, options, nil, nil, nil), nil, nil
 }
 
-func loadProgram(req Request) (*incremental.Program, []*ast.Diagnostic, error) {
+func loadProgram(ctx context.Context, req Request) (*incremental.Program, []*ast.Diagnostic, error) {
 	if req.ConfigPath == "" {
 		return nil, nil, errors.New("configPath is required")
 	}
@@ -224,9 +224,16 @@ func loadProgram(req Request) (*incremental.Program, []*ast.Diagnostic, error) {
 		files:        &state.files,
 		mapped:       &state.mapped,
 	}
-	state.program = incremental.NewProgram(compiler.NewProgram(compiler.ProgramOptions{
+	program, err := compiler.NewProgram(ctx, compiler.ProgramOptions{
 		Config: config, SingleThreaded: core.TSTrue, Host: host,
-	}), state.program, nil, time.Now, false)
+	})
+	if err != nil {
+		if mappers != nil {
+			mappers.Close()
+		}
+		return nil, nil, err
+	}
+	state.program = incremental.NewProgram(program, state.program, nil, time.Now, false)
 	if state.mappers != nil {
 		state.mappers.Close()
 	}
@@ -321,7 +328,7 @@ func Handle(req Request) Response {
 	}
 	projectsMu.Lock()
 	defer projectsMu.Unlock()
-	program, parseErrors, err := loadProgram(req)
+	program, parseErrors, err := loadProgram(ctx, req)
 	if err != nil {
 		result.Error = err.Error()
 		return result
