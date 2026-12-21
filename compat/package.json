@@ -1,6 +1,6 @@
 {
 	"name": "@kjanat/tsc-compat",
-	"version": "0.0.0",
+	"version": "0.0.1",
 	"description": "TypeScript 6 parser and configuration API backed by the TypeScript Go compiler in WebAssembly.",
 	"repository": {
 		"type": "git",

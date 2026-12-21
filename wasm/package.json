@@ -1,6 +1,6 @@
 {
 	"name": "@kjanat/tsc-wasm",
-	"version": "0.0.0",
+	"version": "0.0.1",
 	"description": "Experimental in-process WebAssembly version of the TypeScript Go bridge.",
 	"repository": {
 		"type": "git",

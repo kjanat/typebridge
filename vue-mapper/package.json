@@ -1,6 +1,6 @@
 {
 	"name": "@kjanat/tsc-vue-mapper",
-	"version": "0.0.0",
+	"version": "0.0.1",
 	"description": "TypeScript content mapper that type-checks Vue single-file components with the native compiler.",
 	"repository": {
 		"type": "git",

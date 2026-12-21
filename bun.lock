@@ -21,7 +21,7 @@
     },
     "bridge": {
       "name": "@kjanat/tsc-bridge",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@kjanat/tsc-protocol": "workspace:*",
         "effect": "catalog:",
@@ -34,7 +34,7 @@
     },
     "compat": {
       "name": "@kjanat/tsc-compat",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "effect": "catalog:",
         "typescript": "7.1.2",
@@ -45,7 +45,7 @@
     },
     "protocol": {
       "name": "@kjanat/tsc-protocol",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "effect": "catalog:",
       },
@@ -55,7 +55,7 @@
     },
     "vue-mapper": {
       "name": "@kjanat/tsc-vue-mapper",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "bin": {
         "tsc-vue-mapper": "./dist/server.mjs",
       },
@@ -74,7 +74,7 @@
     },
     "wasm": {
       "name": "@kjanat/tsc-wasm",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@kjanat/tsc-protocol": "workspace:*",
         "effect": "catalog:",

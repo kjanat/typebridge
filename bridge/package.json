@@ -1,6 +1,6 @@
 {
 	"name": "@kjanat/tsc-bridge",
-	"version": "0.0.0",
+	"version": "0.0.1",
 	"description": "Experimental JS access to the native TypeScript compiler.",
 	"repository": {
 		"type": "git",
