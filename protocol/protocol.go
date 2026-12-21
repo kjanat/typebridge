@@ -212,7 +212,7 @@ func loadProgram(ctx context.Context, req Request) (*incremental.Program, []*ast
 		return nil, parseErrors, err
 	}
 	var mappers contentmapper.Project
-	if len(config.ContentMappers()) != 0 {
+	if req.RunExternalCode && len(config.ContentMappers()) != 0 {
 		mappers = mapperHost().Project(contentmapper.ProjectSpec{
 			ConfigFileName:  tspath.RootedFilePathFromAbsolute(configPath),
 			Mappers:         config.ContentMappers(),

@@ -4,7 +4,7 @@ go 1.27
 
 toolchain go1.27.5
 
-require github.com/microsoft/TypeScript/tsc v0.0.0-20261218193212-fa381208a351
+require github.com/microsoft/TypeScript/tsc v0.0.0-20261217180605-715a8bf8d11b
 
 require (
 	github.com/Microsoft/go-winio v0.6.4 // indirect
